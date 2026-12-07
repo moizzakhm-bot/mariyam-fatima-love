@@ -392,6 +392,249 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ===============================================================
+  // 3.5 WHEN YOU MISS ME: COZY COMFORT CORNER & HEARTBEAT ORB
+  // ===============================================================
+  const comfortContent = {
+    missing: {
+      icon: "🥺",
+      label: "For When You Miss Me",
+      notes: [
+        {
+          headline: "Close your eyes for a second, my baby...",
+          body: "Think about how happy I get just seeing your name pop up on my screen, bubb. Right now, in this exact moment, you are my favorite person in the whole world. No matter how many miles or minutes are between us, my heart is literally right next to yours, boo boo.",
+          promise: "Promise: The next time we're together, I'm giving you the longest, tightest hug and never letting go, baby."
+        },
+        {
+          headline: "I'm probably thinking of you too, bubb 💜",
+          body: "Whenever you feel that little ache of missing me, know that you're living rent-free in my mind every hour of the day. You're my girl, my comfort, and my favorite notification, Mariyam.",
+          promise: "Promise: Text or call me anytime—even just to breathe or hear my voice. I'm always yours, boo boo."
+        }
+      ]
+    },
+    lonely: {
+      icon: "😔",
+      label: "When Everything Feels Quiet",
+      notes: [
+        {
+          headline: "You are never truly alone, my boo boo 🫂",
+          body: "Wrap yourself in a soft blanket and pretend it's my arms around you, baby. Remember how bright you made my world since Tuesday, 24th November 2026? You carry a piece of my heart everywhere you go, bubb.",
+          promise: "Promise: On your loneliest nights, I'll stay up talking with you until you smile again, baby."
+        },
+        {
+          headline: "Look at how deeply you are loved, baby ✨",
+          body: "Even in quiet rooms, you have someone who adores every little thing about you—from your adorable wink to your sweet laugh. Scroll down to 'My Fav Snaps' and remember you're my whole universe, bubb.",
+          promise: "Promise: We'll share all the warm pastries, purple berry ice cream, and cozy cuddles soon, boo boo."
+        }
+      ]
+    },
+    "cant-sleep": {
+      icon: "🌙",
+      label: "Late Night Cuddles & Lullaby",
+      notes: [
+        {
+          headline: "Let's drift off under the purple stars, baby 🌙",
+          body: "Put your phone down after reading this, rest your head on the pillow, and turn on 'We Fell in Love in October' at the top. Imagine me gently stroking your hair and whispering goodnight to my sweetest bubb.",
+          promise: "Promise: Tomorrow morning, you'll still be my favorite girl, my baby, and my boo boo."
+        },
+        {
+          headline: "Shhh... rest your pretty eyes, boo boo 🐾",
+          body: "Let the little kittens watch over your dreams tonight, Mariyam. Whatever worried you today can wait until tomorrow—right now it's just warmth, peace, and endless love for my baby.",
+          promise: "Promise: I'm sending a soft forehead kiss across the night sky straight to you, bubb."
+        }
+      ]
+    },
+    stressed: {
+      icon: "🤯",
+      label: "When The World Feels Heavy",
+      notes: [
+        {
+          headline: "Take a deep breath with me, bubb 💜",
+          body: "Drop your shoulders, unclench your jaw, and take one slow breath, baby. You don't have to carry everything alone anymore. You're doing so amazingly well, and I'm endlessly proud of you, my boo boo.",
+          promise: "Promise: Whenever life gets overwhelming, you can hide in my hugs and let me take care of you, baby."
+        },
+        {
+          headline: "One tiny step at a time, my brave girl 🌸",
+          body: "Nothing in this world is bigger than your heart or stronger than us, Mariyam. Have a virtual lavender cupcake, tap the heartbeat orb beside this, and let your shoulders rest, bubb.",
+          promise: "Promise: I'll always be your safest, softest place to land after any hard day, boo boo."
+        }
+      ]
+    },
+    reassurance: {
+      icon: "💌",
+      label: "Instant Reassurance For Baby",
+      notes: [
+        {
+          headline: "It's always going to be you, Mariyam 💜",
+          body: "Not for a day, not for a mood—forever, baby. You will always be my girl, my world, my bubb, and my boo boo. Nobody else could ever compare to the magic you brought into my life on November 24th.",
+          promise: "Promise: My feelings for you don't fade with distance or busy days; they only grow deeper, baby."
+        },
+        {
+          headline: "100% Chosen, Adored & Cherished, Bubb 👑",
+          body: "If your mind ever whispers doubts, tell it to hush—because I choose you every morning, every afternoon, and every midnight, Mariyam Fatima. You are treasured beyond words, boo boo.",
+          promise: "Promise: You never have to wonder how much I love you—it's always more than yesterday, baby."
+        }
+      ]
+    }
+  };
+
+  let currentMood = "missing";
+  let currentNoteIdx = 0;
+
+  const moodButtons = document.querySelectorAll('.mood-pill-btn');
+  const comfortCard = document.getElementById('comfort-message-card');
+  const comfortMoodIcon = document.getElementById('comfort-mood-icon');
+  const comfortMoodLabel = document.getElementById('comfort-mood-label');
+  const comfortHeadline = document.getElementById('comfort-headline');
+  const comfortBody = document.getElementById('comfort-body');
+  const comfortPromiseText = document.getElementById('comfort-promise-text');
+  const anotherComfortBtn = document.getElementById('another-comfort-btn');
+  const missHugBackBtn = document.getElementById('miss-hug-back-btn');
+  const squeezeCounterEl = document.getElementById('squeeze-counter');
+
+  let squeezeCount = parseInt(localStorage.getItem('mariyam_squeezes') || '24');
+  if (squeezeCounterEl) squeezeCounterEl.textContent = squeezeCount.toLocaleString();
+
+  function renderComfortMood(moodKey, noteIndex = 0) {
+    const moodData = comfortContent[moodKey];
+    if (!moodData || !comfortCard) return;
+
+    const note = moodData.notes[noteIndex % moodData.notes.length];
+    comfortCard.style.opacity = '0.45';
+    comfortCard.style.transform = 'translateY(6px)';
+
+    setTimeout(() => {
+      if (comfortMoodIcon) comfortMoodIcon.textContent = moodData.icon;
+      if (comfortMoodLabel) comfortMoodLabel.textContent = moodData.label;
+      if (comfortHeadline) comfortHeadline.textContent = note.headline;
+      if (comfortBody) comfortBody.textContent = note.body;
+      if (comfortPromiseText) comfortPromiseText.textContent = note.promise;
+
+      comfortCard.style.opacity = '1';
+      comfortCard.style.transform = 'translateY(0)';
+    }, 150);
+  }
+
+  moodButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      playPopSound();
+      moodButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      currentMood = btn.dataset.mood || 'missing';
+      currentNoteIdx = 0;
+      renderComfortMood(currentMood, currentNoteIdx);
+
+      const rect = btn.getBoundingClientRect();
+      spawnFloatingItem('💜', rect.left + rect.width / 2, rect.top);
+    });
+  });
+
+  if (anotherComfortBtn) {
+    anotherComfortBtn.addEventListener('click', () => {
+      playSparkleSound();
+      currentNoteIdx++;
+      renderComfortMood(currentMood, currentNoteIdx);
+
+      const rect = anotherComfortBtn.getBoundingClientRect();
+      spawnFloatingItem('✨', rect.left + rect.width / 2, rect.top);
+    });
+  }
+
+  if (missHugBackBtn) {
+    missHugBackBtn.addEventListener('click', (e) => {
+      playSparkleSound();
+      squeezeCount++;
+      hugsCount++;
+      localStorage.setItem('mariyam_squeezes', squeezeCount);
+      localStorage.setItem('mariyam_hugs', hugsCount);
+      if (squeezeCounterEl) squeezeCounterEl.textContent = squeezeCount.toLocaleString();
+      if (hugCounterEl) hugCounterEl.textContent = hugsCount.toLocaleString();
+
+      const originalHtml = missHugBackBtn.innerHTML;
+      missHugBackBtn.innerHTML = '<span>💜 Squeeze Received, Baby! 🫂</span>';
+      setTimeout(() => {
+        missHugBackBtn.innerHTML = originalHtml;
+      }, 2000);
+
+      const rect = missHugBackBtn.getBoundingClientRect();
+      const squeezeTokens = ['🫂', '💜', '💖', '🐾', '✨'];
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          const x = rect.left + rect.width / 2 + (Math.random() - 0.5) * 120;
+          const sym = squeezeTokens[Math.floor(Math.random() * squeezeTokens.length)];
+          spawnFloatingItem(sym, x, rect.top);
+        }, i * 45);
+      }
+    });
+  }
+
+  // Heartbeat & Guided Breathing Orb
+  const heartbeatOrbStage = document.querySelector('.heartbeat-orb-stage');
+  const heartbeatOrbBtn = document.getElementById('heartbeat-orb-btn');
+  const orbSubText = document.getElementById('orb-sub-text');
+  const breathGuideText = document.getElementById('breath-guide-text');
+
+  let isHeartbeatActive = false;
+  let heartbeatInterval = null;
+  let breathInterval = null;
+  let breathStep = 0;
+
+  const breathPrompts = [
+    "Breathe in slowly... feel my arms around you, baby 💜",
+    "Hold gently... you're safe right here with me, bubb 🫂",
+    "Breathe out softly... let every worry melt away, boo boo ✨",
+    "Listen to my heart beating only for Mariyam 💓"
+  ];
+
+  function playSoftHeartbeat() {
+    if (!isSoundEnabled || !audioCtx) return;
+    // Soft double thump: "lub-dub"
+    playDreamTone(72, 0.16, 'sine', 0.22);
+    setTimeout(() => {
+      if (isHeartbeatActive) {
+        playDreamTone(60, 0.2, 'sine', 0.16);
+      }
+    }, 210);
+  }
+
+  function toggleHeartbeatSanctuary() {
+    initAudio();
+    isHeartbeatActive = !isHeartbeatActive;
+
+    if (isHeartbeatActive) {
+      if (heartbeatOrbStage) heartbeatOrbStage.classList.add('active');
+      if (orbSubText) orbSubText.textContent = "Beating 💜";
+      breathStep = 0;
+      if (breathGuideText) breathGuideText.textContent = breathPrompts[0];
+
+      playSoftHeartbeat();
+      heartbeatInterval = setInterval(() => {
+        playSoftHeartbeat();
+        if (heartbeatOrbBtn) {
+          const rect = heartbeatOrbBtn.getBoundingClientRect();
+          spawnFloatingItem('💜', rect.left + rect.width / 2 + (Math.random() - 0.5) * 40, rect.top + 10);
+        }
+      }, 1150);
+
+      breathInterval = setInterval(() => {
+        breathStep = (breathStep + 1) % breathPrompts.length;
+        if (breathGuideText) breathGuideText.textContent = breathPrompts[breathStep];
+      }, 4000);
+    } else {
+      if (heartbeatOrbStage) heartbeatOrbStage.classList.remove('active');
+      if (orbSubText) orbSubText.textContent = "Tap For Hug";
+      if (breathGuideText) breathGuideText.textContent = "I'm always right here with you, baby bubb. 🌙";
+      clearInterval(heartbeatInterval);
+      clearInterval(breathInterval);
+    }
+  }
+
+  if (heartbeatOrbBtn) {
+    heartbeatOrbBtn.addEventListener('click', toggleHeartbeatSanctuary);
+  }
+
+
+  // ===============================================================
   // 4. INTERACTIVE LOVE LETTER & ENVELOPE
   // ===============================================================
   const envelope = document.getElementById('envelope');
