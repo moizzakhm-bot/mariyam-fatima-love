@@ -25,9 +25,10 @@
   --card-shadow:  0 18px 45px -10px rgba(0, 0, 0, 0.65), 0 0 28px rgba(147, 51, 234, 0.2);
 
   /* Fonts */
-  --font-main: 'Fredoka', 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-hand: 'Caveat', cursive;
-  --font-body: 'Quicksand', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-hand: 'Dancing Script', cursive;
+  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 *, *::before, *::after {
@@ -221,10 +222,11 @@ body.dark-purple-theme {
 }
 
 .main-title {
-  font-family: var(--font-main);
-  font-size: clamp(2rem, 7.5vw, 4.2rem);
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 7.5vw, 4.3rem);
   font-weight: 700;
-  line-height: 1.18;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
   color: var(--white);
   margin-bottom: 1.1rem;
   text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
@@ -374,10 +376,11 @@ body.dark-purple-theme {
 }
 
 .section-title {
-  font-family: var(--font-main);
-  font-size: clamp(1.4rem, 5.2vw, 2.2rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5.2vw, 2.3rem);
+  font-weight: 700;
   color: var(--white);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.55rem;
   text-shadow: 0 0 18px rgba(192, 132, 252, 0.45);
   line-height: 1.25;
   word-wrap: break-word;
@@ -479,9 +482,9 @@ body.dark-purple-theme {
 }
 
 .date-main-text {
-  font-family: var(--font-main);
-  font-size: clamp(1.4rem, 5.2vw, 2.2rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 5.2vw, 2.25rem);
+  font-weight: 700;
   color: var(--white);
   line-height: 1.2;
   text-shadow: 0 0 20px rgba(192, 132, 252, 0.7);
@@ -1364,8 +1367,9 @@ body.dark-purple-theme {
 }
 
 .snap-title {
-  font-family: var(--font-main);
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
   color: var(--white);
   margin-bottom: 4px;
   text-shadow: 0 0 10px rgba(192, 132, 252, 0.4);
@@ -1557,8 +1561,9 @@ body.dark-purple-theme {
 }
 
 .treat-name {
-  font-family: var(--font-main);
-  font-size: 1.2rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
   color: var(--white);
   margin-bottom: 0.4rem;
   line-height: 1.3;
@@ -1947,6 +1952,187 @@ body.dark-purple-theme {
 }
 
 /* =================================================================
+   CUTE LITTLE LOVE COUPONS
+   ================================================================= */
+.coupons-section {
+  background: radial-gradient(circle at 20% 0%, rgba(147, 51, 234, 0.25) 0%, rgba(24, 7, 46, 0.88) 70%);
+}
+
+.coupons-tag {
+  display: inline-block;
+  background: rgba(147, 51, 234, 0.32);
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  color: var(--purple-light);
+  font-family: var(--font-main);
+  font-size: clamp(0.76rem, 2.8vw, 0.86rem);
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 9999px;
+  margin-bottom: 0.65rem;
+  letter-spacing: 0.4px;
+}
+
+.coupons-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 1.35rem;
+  margin-bottom: 1.75rem;
+}
+
+.coupon-ticket {
+  display: flex;
+  background: linear-gradient(145deg, rgba(38, 10, 74, 0.88) 0%, rgba(16, 4, 34, 0.95) 100%);
+  border: 1.5px solid rgba(192, 132, 252, 0.35);
+  border-radius: 18px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.coupon-ticket:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple-neon);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65), 0 0 22px rgba(168, 85, 247, 0.3);
+}
+
+.coupon-ticket.claimed {
+  border-color: var(--magenta-glow);
+  background: linear-gradient(145deg, rgba(64, 14, 110, 0.85) 0%, rgba(28, 6, 56, 0.95) 100%);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 24px rgba(232, 121, 249, 0.3);
+}
+
+.coupon-stub {
+  width: 88px;
+  flex-shrink: 0;
+  background: rgba(18, 4, 38, 0.72);
+  border-right: 2px dashed rgba(192, 132, 252, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 0.5rem;
+  position: relative;
+}
+
+.coupon-stub::before,
+.coupon-stub::after {
+  content: '';
+  position: absolute;
+  right: -9px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #14042a;
+  border: 1.5px solid rgba(192, 132, 252, 0.3);
+}
+
+.coupon-stub::before {
+  top: -9px;
+}
+
+.coupon-stub::after {
+  bottom: -9px;
+}
+
+.coupon-emoji {
+  font-size: 2.3rem;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 0 10px rgba(192, 132, 252, 0.5));
+}
+
+.coupon-code {
+  font-family: var(--font-main);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--purple-neon);
+  letter-spacing: 0.6px;
+  text-align: center;
+}
+
+.coupon-body {
+  padding: 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+}
+
+.coupon-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.35rem;
+  line-height: 1.3;
+}
+
+.coupon-desc {
+  font-size: 0.86rem;
+  color: var(--purple-light);
+  line-height: 1.45;
+  margin-bottom: 0.95rem;
+  flex-grow: 1;
+}
+
+.coupon-redeem-btn {
+  width: 100%;
+  padding: 9px 14px;
+  min-height: 40px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(192, 132, 252, 0.45);
+  background: rgba(42, 10, 86, 0.75);
+  color: var(--purple-soft);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.coupon-redeem-btn:hover {
+  background: linear-gradient(135deg, #7c3aed, #9333ea);
+  color: var(--white);
+  border-color: var(--purple-light);
+}
+
+.coupon-ticket.claimed .coupon-redeem-btn {
+  background: linear-gradient(135deg, #db2777, #9333ea);
+  border-color: var(--purple-light);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(232, 121, 249, 0.4);
+}
+
+.coupons-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--purple-neon);
+  font-weight: 600;
+}
+
+.reset-coupons-link {
+  background: transparent;
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  color: var(--purple-light);
+  padding: 5px 14px;
+  border-radius: 9999px;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.reset-coupons-link:hover {
+  background: rgba(147, 51, 234, 0.35);
+  color: var(--white);
+}
+
+/* =================================================================
    FOOTER
    ================================================================= */
 .page-footer {
@@ -2145,6 +2331,10 @@ body.dark-purple-theme {
   .mood-pill-btn {
     padding: 8px 14px;
     font-size: 0.84rem;
+  }
+
+  .coupons-grid {
+    grid-template-columns: 1fr;
   }
 }
 

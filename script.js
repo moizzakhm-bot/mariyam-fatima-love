@@ -909,8 +909,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ===============================================================
-  // 8. FLOATING FX GENERATOR
+  // 7.5 CUTE LITTLE LOVE COUPONS FOR BABY BUBB
   // ===============================================================
+  const couponTickets = document.querySelectorAll('.coupon-ticket');
+  const couponsClaimedStatus = document.getElementById('coupons-claimed-status');
+  const resetCouponsBtn = document.getElementById('reset-coupons-btn');
+
+  let claimedCoupons = [];
+  try {
+    claimedCoupons = JSON.parse(localStorage.getItem('mariyam_coupons') || '[]');
+  } catch (e) {
+    claimedCoupons = [];
+  }
+
+  function updateCouponsUI() {
+    couponTickets.forEach(ticket => {
+      const id = ticket.dataset.couponId;
+      const btn = ticket.querySelector('.coupon-redeem-btn');
+      if (!btn) return;
+      if (!btn.dataset.defaultText) {
+        btn.dataset.defaultText = btn.textContent;
+      }
+
+      if (claimedCoupons.includes(id)) {
+        ticket.classList.add('claimed');
+        btn.textContent = 'Claimed For Baby ✓ 💖';
+      } else {
+        ticket.classList.remove('claimed');
+        btn.textContent = btn.dataset.defaultText;
+      }
+    });
+
+    if (couponsClaimedStatus) {
+      couponsClaimedStatus.textContent = `${claimedCoupons.length} of ${couponTickets.length} cute coupons claimed by Mariyam 💜`;
+    }
+  }
+
+  updateCouponsUI();
+
+  couponTickets.forEach(ticket => {
+    const id = ticket.dataset.couponId;
+    const btn = ticket.querySelector('.coupon-redeem-btn');
+
+    const handleCouponClick = () => {
+      if (!claimedCoupons.includes(id)) {
+        claimedCoupons.push(id);
+        localStorage.setItem('mariyam_coupons', JSON.stringify(claimedCoupons));
+        updateCouponsUI();
+        playSparkleSound();
+
+        const rect = ticket.getBoundingClientRect();
+        const couponTokens = ['🎟️', '💜', '💖', '✨', '🍨', '🐾'];
+        for (let i = 0; i < 8; i++) {
+          const sym = couponTokens[Math.floor(Math.random() * couponTokens.length)];
+          spawnFloatingItem(sym, rect.left + rect.width / 2 + (Math.random() - 0.5) * 80, rect.top + 30);
+        }
+      } else {
+        playPopSound();
+      }
+    };
+
+    if (btn) btn.addEventListener('click', handleCouponClick);
+  });
+
+  if (resetCouponsBtn) {
+    resetCouponsBtn.addEventListener('click', () => {
+      playPopSound();
+      claimedCoupons = [];
+      localStorage.setItem('mariyam_coupons', JSON.stringify(claimedCoupons));
+      updateCouponsUI();
+    });
+  }
+
+
+  // ===============================================================
+  // 8. FLOATING FX GENERATOR & TAP STARDUST
+  // ===============================================================
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('button, a, .snap-img-container, .magic-jar, .kitten-container, .treat-card, .play-kitten-card, .envelope-wrapper')) {
+      return;
+    }
+    const dustSymbols = ['✨', '💜', '🐾', '🌸'];
+    const sym = dustSymbols[Math.floor(Math.random() * dustSymbols.length)];
+    spawnFloatingItem(sym, e.clientX, e.clientY);
+  });
   function spawnFloatingItem(symbol, startX, startY) {
     const el = document.createElement('div');
     el.className = 'floating-fx-item';
